@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt.token_blacklist',
     'User',
     'Doctor',
+    'HumanResources',
 ]
 
 AUTH_USER_MODEL = "User.User"

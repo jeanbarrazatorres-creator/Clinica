@@ -54,9 +54,11 @@ class RegisterDoctorSerializer(serializers.ModelSerializer):
         password = validated_data.pop("password")
         validated_data.pop("password2")
 
-        user = User.objects.create_user(
+        user = User.objects.create(
             password = password, rol = "doctor", **{key: validated_data.pop(key) for key in ("first_name", "last_name", "email")}
         )
+        user.set_password(password)
+        user.save()
         doctor = Doctor.objects.create(user = user, **validated_data)
         return doctor 
 
