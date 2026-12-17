@@ -1,3 +1,4 @@
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from django.db import transaction 
@@ -58,3 +59,61 @@ class RegisterRRHHSerializer(serializers.ModelSerializer):
 
       rrhh = RRHH.objects.create(user = user , **validate_data)
       return rrhh 
+
+class LoginRRHHSerializer(TokenObtainPairSerializer):
+
+    username_field = "email"
+    first_name = serializers.CharField()
+
+    def validate(self, attrs):
+
+        data = super().validate(attrs)
+
+        if self.user.first_name != attrs["first_name"]:
+            raise serializers.ValidationError("El nombre es incorrecto ")
+
+        if self.user.rol != "rrhh":
+            raise serializers.ValidationError("No eres de recursos humanos")
+
+        data["RRHH"] = self.user.get_full_name()
+        return data 
+
+class ProfileRRHHSerializer(serializers.ModelSerializer):
+
+    first_name = serializers.CharField(source = "user.first_name", read_only = True)
+    last_name = serializers.CharField(source = "user.last_name", read_only = True)
+    email = serializers.CharField(source = "user,email", read_only = True)
+
+    class Meta: 
+        model = RRHH 
+        fields = ["first_name", "last_name", "email", "telefono" "contratacion"]
+
+class UserSerializer(serializers.ModelSerializer):
+
+    first_name = serializers.CharField(source = "user.first_name")
+    last_name = serializers.CharField(source = "user.last_name")
+    email = serializers.CharField(source = "user.email")
+    rol = serializers.CharField(source = "user.rol")
+
+    class Meta:
+
+        model = RRHH 
+        fields = ["id", "first_name", "last_name", "email", "telefono", "rol", "contratacion" ]
+
+        read_only_fields = ["id", "contratacion", "rol"]
+
+    def update(self, instance, validated_data):
+
+        user_data = validated_data.pop("user", {})
+
+        for key, value in user_data.items():
+            setattr(instance.user, key, value)
+
+        instance.user.save()
+
+        for key, value in validated_data.items():
+            setattr(instance, key, value)
+
+        instance.save()
+
+        return instance 

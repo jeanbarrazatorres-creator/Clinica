@@ -90,4 +90,31 @@ class ProfileDoctorSerializer(serializers.ModelSerializer):
         model = Doctor 
         fields = ["first_name", "last_name", "email", "especialidad", "telefono", "licencia", "contratacion"]
 
+class UserSerializer(serializers.ModelSerializer):
 
+    first_name = serializers.CharField(source = "user.first_name")
+    last_name = serializers.CharField(source = "user.last_name")
+    email = serializers.CharField(source = "user.email")
+    rol = serializers.CharField(source = "user.rol")
+
+    class Meta:
+        model = Doctor
+        fields = ["id", "first_name", "last_name", "email", "telefono", "rol", "licencia", "coontratacion"]
+
+        read_only_fields = ["id", "licencia", "contratacion"]
+
+    def update(self, instance, validated_data):
+
+        user_data = validated_data.pop("user", {})
+
+        for key, value in user_data.items():
+            setattr(instance.user, key, value)
+
+        instance.user.save()
+
+        for key, value in validated_data.items():
+            setattr(instance, key, value)
+
+        instance.save()
+
+        return instance 
