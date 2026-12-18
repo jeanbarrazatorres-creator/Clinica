@@ -10,7 +10,7 @@ class RegisterRRHHView(CreateAPIView):
 
     queryset = RRHH.objects.all()
     serializer_class =  RegisterRRHHSerializer
-    permission_classes = [IsRRHH]
+    permission_classes = [AllowAny]
 
 class LoginRRHHView(TokenObtainPairView):
 

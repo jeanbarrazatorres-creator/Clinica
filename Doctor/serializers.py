@@ -99,7 +99,7 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Doctor
-        fields = ["id", "first_name", "last_name", "email", "telefono", "rol", "licencia", "coontratacion"]
+        fields = ["id", "first_name", "last_name", "email", "telefono", "rol", "licencia", "contratacion"]
 
         read_only_fields = ["id", "licencia", "contratacion"]
 
