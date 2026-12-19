@@ -1,5 +1,6 @@
 from rest_framework.generics import CreateAPIView, RetrieveAPIView, ListAPIView, UpdateAPIView, DestroyAPIView
 from rest_framework_simplejwt.views import TokenObtainPairView 
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 from .serializers import RegisterRRHHSerializer, LoginRRHHSerializer, ProfileRRHHSerializer, UserSerializer
 from Doctor.permissions import IsRRHH
@@ -44,7 +45,17 @@ class SearchRRHHView(RetrieveAPIView):
     serializer_class = UserSerializer
     permission_classes = [IsRRHH]
 
-class DelateRRHHView(DestroyAPIView):
+class SearchRRHHForFieldsView(ListAPIView):
+
+    queryset = RRHH.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [IsRRHH]
+
+    filter_backends = [SearchFilter]
+
+    search_fields = ["user__first_name", "user__last_name"]
+
+class DeleteRRHHView(DestroyAPIView):
 
     queryset = User.objects.all()
     permission_classes = [IsRRHH]
