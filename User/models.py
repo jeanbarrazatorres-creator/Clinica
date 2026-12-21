@@ -7,8 +7,8 @@ from django.contrib.auth.models import AbstractUser
 class User(AbstractUser):
 
     username = None
-    ROL_CHOICES = [("doctor", "Doctor"), ("paciente", "Paciente"), ("rrhh", "Recurso humanos")]
-    rol = models.CharField(max_length = 20, choices = ROL_CHOICES, default = "paciente")
+    ROL_CHOICES = [("doctor", "Doctor"), ("patient", "Patient"), ("rrhh", "Human Resources")]
+    rol = models.CharField(max_length = 20, choices = ROL_CHOICES, default = "patient")
     email = models.EmailField(unique=True)
 
     USERNAME_FIELD = 'email'

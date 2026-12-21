@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'User',
     'Doctor',
     'HumanResources',
+    'Patient', 
 ]
 
 AUTH_USER_MODEL = "User.User"
